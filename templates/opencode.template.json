@@ -66,7 +66,7 @@
   "mcp": {
     "google-workspace": {
       "type": "local",
-      "command": ["uvx", "workspace-mcp==2.10.2", "--single-user", "--tools", "docs", "sheets", "drive", "gmail", "--tool-tier", "core"],
+      "command": ["uvx", "workspace-mcp==2.10.2", "--single-user", "--tools", "docs", "sheets", "drive", "gmail", "--tool-tier", "extended", "--disabled-tools", "copy_drive_file", "draft_gmail_message", "export_doc_to_pdf", "find_and_replace_doc", "format_sheet_range", "get_doc_as_markdown", "get_gmail_attachment_content", "get_gmail_thread_content", "insert_doc_elements", "list_docs_in_folder", "list_document_comments", "list_drive_items", "list_gmail_filters", "list_gmail_labels", "list_sheet_tables", "list_spreadsheets", "manage_document_comment", "manage_drive_access", "manage_gmail_filter", "manage_gmail_label", "modify_gmail_message_labels", "search_docs", "set_drive_file_permissions", "update_drive_file", "update_paragraph_style"],
       "environment": {
         "GOOGLE_CLIENT_SECRET_PATH": "{{GOOGLE_SECRET_PATH}}",
         "OAUTHLIB_INSECURE_TRANSPORT": "1"

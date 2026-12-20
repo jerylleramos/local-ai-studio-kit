@@ -172,7 +172,7 @@ Uses the open source server **workspace-mcp** (github.com/taylorwilsdon/google_w
 8. Add your Google address to the server's `environment` block in `opencode.json`: `"USER_GOOGLE_EMAIL": "you@gmail.com"`. Otherwise every tool call needs the email and small models often forget it.
 9. Do the first sign-in from the normal `opencode` window, not `opencode run "..."`. After you approve, Google sends the browser back to `http://localhost:8000/oauth2callback`, a tiny server on your own PC that only exists while OpenCode is open. If you see "can't reach localhost", OpenCode had already closed: open it, ask again, and use the new link.
 
-The kit runs it with `--tool-tier core` (fewer tools, smaller prompt, and no tool that changes sharing, so share folders by hand in Drive). The server can upload any file your account can read, which is why every upload or edit asks you first. Read the file path in the prompt before you approve.
+The kit runs it with `--tool-tier extended` and `--disabled-tools` turning off everything beyond the core set except `get_spreadsheet_info` (lists a spreadsheet's tabs). That keeps the prompt small and leaves out every tool that changes sharing, so share folders by hand in Drive. The server can upload any file your account can read, which is why every upload or edit asks you first. Read the file path in the prompt before you approve.
 
 ### 6.5 Metricool (social media scheduling)
 - Metricool's MCP server is online (`https://ai.metricool.com/mcp`); it's in the template and switched on if you chose it.

@@ -20,5 +20,10 @@ All AI runs locally (Ollama on 127.0.0.1). Nothing leaves this computer unless I
 - Money (only in the finance folder, with the finance agent): finance/AGENTS.md
 - My brand ([YOUR_BRAND_NAME]): context/brand.md (create it if you have a brand)
 
+## Google Sheets
+- Never use get_drive_file_content on a spreadsheet: it shows only one tab. Use get_spreadsheet_info to list the tabs, then read_sheet_values with a range like `Expenses!A1:J2000`.
+- To find the last filled row, read a range far past the data and count; never assume the end of the range you read is the last row.
+- Write with modify_sheet_values only to the empty rows directly below the last filled row, matching the existing columns. Show me the rows and the range before writing.
+
 ## Folders
 - `context/` the files above. `data-inbox/` raw data to analyse. `reports/` finished summaries. `scripts/` helper scripts. `video-projects/` video builds.
