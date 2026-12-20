@@ -1,0 +1,24 @@
+# Secrets: never commit these
+client_secret*.json
+credentials*.json
+*.token
+token*.json
+.google_workspace_mcp/
+.env
+.env.*
+*.pem
+*.key
+
+# Personal data if someone runs the kit inside the repo folder
+finance/statements/
+*.suggested
+ledger.csv
+assets.csv
+!templates/finance/ledger.csv
+!templates/finance/assets.csv
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "enabled_providers": ["ollama"],
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": { "baseURL": "http://127.0.0.1:11434/v1" },
+      "models": {
+        "local-agent": { "name": "Local agent ({{BASE_MODEL}}, {{CTX}} ctx)", "tool_call": true, "attachment": true, "reasoning": true, "limit": { "context": {{CTX}}, "output": 8192 } },
+        "local-agent-mcp": { "name": "Local agent for MCP tools ({{BASE_MODEL}}, {{MCP_CTX}} ctx)", "tool_call": true, "attachment": true, "reasoning": true, "limit": { "context": {{MCP_CTX}}, "output": 8192 } }
+      }
+    }
+  },
+  "model": "ollama/local-agent",
+  "small_model": "ollama/local-agent",
+  "share": "disabled",
+  "autoupdate": "notify",
+  "permission": {
+    "webfetch": "deny",
+    "websearch": "deny",
+    "google-workspace_*": "deny",
+    "metricool_*": "deny"
+  },
+  "agent": {
+    "social": {
+      "description": "Metricool scheduling + Google Drive uploads (Tab to switch). Reads run freely; every upload or schedule asks first.",
+      "mode": "primary",
+      "model": "ollama/local-agent-mcp",
+      "permission": {
+        "google-workspace_*": "deny",
+        "google-workspace_*drive*": "ask",
+        "google-workspace_get_*drive*": "allow",
+        "google-workspace_list_*drive*": "allow",
+        "google-workspace_search_*drive*": "allow",
+        "metricool_*": "ask",
+        "metricool_get*": "allow"
+      }
+    },
+    "google": {
+      "description": "Google Docs, Sheets, Drive and Gmail (Tab to switch). Reads (including email) run freely; every edit, upload or share asks first; sending email is blocked.",
+      "mode": "primary",
+      "model": "ollama/local-agent-mcp",
+      "permission": {
+        "google-workspace_*": "ask",
+        "google-workspace_get_*": "allow",
+        "google-workspace_list_*": "allow",
+        "google-workspace_read_*": "allow",
+        "google-workspace_search_*": "allow",
+        "google-workspace_send_gmail_message": "deny"
+      }
+    },
+    "finance": {
+      "description": "Personal finance: statements, bills, spending, assets. Run opencode inside the finance folder. Offline only; asks before every command.",
+      "mode": "primary",
+      "model": "ollama/local-agent",
+      "permission": {
+        "webfetch": "deny",
+        "websearch": "deny",
+        "external_directory": "deny",
+        "bash": "ask",
+        "edit": { "*": "allow", "*statements/*": "deny", "*statements\\*": "deny" }
+      }
+    }
+  },
+  "mcp": {
+    "google-workspace": {
+      "type": "local",
+      "command": ["uvx", "workspace-mcp==2.10.2", "--single-user", "--tools", "docs", "sheets", "drive", "gmail", "--tool-tier", "core"],
+      "environment": {
+        "GOOGLE_CLIENT_SECRET_PATH": "{{GOOGLE_SECRET_PATH}}",
+        "OAUTHLIB_INSECURE_TRANSPORT": "1"
+      },
+      "enabled": {{GOOGLE_ENABLED}}
+    },
+    "metricool": {
+      "type": "remote",
+      "url": "https://ai.metricool.com/mcp",
+      "enabled": {{METRICOOL_ENABLED}}
+    }
+  }
+}
